@@ -1,6 +1,10 @@
 # IoT and networking labs
 
-I teach with these. In the IoT labs, a learner opens a page or runs a DNS query over SSH, and a small screen on the desk changes to show what just happened. They run on a Raspberry Pi and an ESP8266, with MQTT between them.
+Lab sheets and code I teach with: IoT security labs on a Raspberry Pi and an ESP8266, and a seven-part networking course in Cisco Packet Tracer.
+
+[How it works](docs/HOW_IT_WORKS.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
+
+In the IoT labs, a learner opens a page or runs a DNS query over SSH, and a small screen on the desk changes to show what just happened. The Pi and the board talk over MQTT.
 
 The networking labs are separate. Over seven lessons in Cisco Packet Tracer, learners build a branch office network and then fix faults in it.
 
@@ -36,16 +40,35 @@ You need a Raspberry Pi on an isolated network, an ESP8266 NodeMCU board with an
 
 `secrets.h` is git-ignored. Don't share compiled `.bin` files either, because the Wi-Fi password is readable inside them.
 
+## Quick hardware verification checklist
+
+**Status: not yet run on a real board.** These boxes stay empty until it has been.
+
+The check uses `trust-meter-oled`. First set up the Pi and its broker with [`iot/README.md`](iot/README.md), and stop `auto_mqtt.sh` if it is running.
+
+- [ ] **Flash.** Copy `secrets.h.example` to `secrets.h`, fill it in, and upload `iot/firmware/trust-meter-oled/`. The upload finishes without an error.
+- [ ] **Wi-Fi.** The screen goes from `BOOT` to `IDLE`. If it stays on `BOOT`, the board has not joined the network, so check the name and password.
+- [ ] **MQTT publish.** On the Pi, run `mosquitto_sub -h 127.0.0.1 -t 'lab/trust-meter/state' -v` in one window. In another, publish a test state:
+
+  ```bash
+  mosquitto_pub -h 127.0.0.1 -t lab/trust-meter/state -m GREEN
+  ```
+
+  The first window prints `lab/trust-meter/state GREEN`. The board only listens, so the Pi does the publishing.
+- [ ] **OLED output.** The screen shows `GREEN` with `TLS + HSTS verified` underneath. Repeat with `AMBER` and `RED`, then send `OFF` to return to `IDLE`.
+
+If the Pi prints the message but the screen doesn't change, check `MQTT_HOST` in `secrets.h` and the listener address in `lab.conf`. `IDLE` alone doesn't prove that the board reached the broker, because it appears as soon as Wi-Fi connects.
+
+When it passes, tick the boxes and note the date and board in the [build log](docs/BUILD_LOG.md).
+
 ## Limitations
 
-- The sketches compile for NodeMCU 1.0, but nobody has flashed them since the Wi-Fi settings moved to `secrets.h`. Try one board before a lesson.
+- The sketches compile for NodeMCU 1.0, but nobody has flashed them since the Wi-Fi settings moved to `secrets.h`. Run the [hardware checklist](#quick-hardware-verification-checklist) before a lesson.
 - The Pi scripts were tested in a Linux container, not on a Raspberry Pi.
 - MQTT has no encryption and no login here, so any device on the lab network can change the screens.
 - A screen only shows the latest message. With a full class, the last learner to act wins.
 - The spoofed DHCP and DNS values in lab 2 are made up. The lab does not run a rogue DHCP server.
 - There are no Packet Tracer files or answer keys.
-
-See [how it works](docs/HOW_IT_WORKS.md) and the [build log](docs/BUILD_LOG.md).
 
 ## Licence
 
