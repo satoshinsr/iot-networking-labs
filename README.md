@@ -2,7 +2,7 @@
 
 Lab sheets and code I teach with: IoT security labs on a Raspberry Pi and an ESP8266, and a seven-part networking course in Cisco Packet Tracer.
 
-[How it works](docs/HOW_IT_WORKS.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
+[How it works](docs/HOW_IT_WORKS.md) · [Field guide](docs/FIELD_GUIDE.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
 
 In the IoT labs, a learner opens a page or runs a DNS query over SSH, and a small screen on the desk changes to show what just happened. The Pi and the board talk over MQTT.
 
