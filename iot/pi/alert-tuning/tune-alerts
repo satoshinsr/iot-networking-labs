@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Learner command. Install as /usr/local/bin/tune-alerts.
+set -euo pipefail
+CALLER="$(id -un)"
+SCRIPT="${ALERT_LAB_SCRIPT:-/opt/alert-lab/tune_alerts.py}"
+
+if [[ "${1:-}" == "--reset" ]]; then
+  exec python3 "$SCRIPT" 0 100 --user "$CALLER" --reset
+fi
+if [[ "$#" -ne 2 ]]; then
+  echo "Usage: tune-alerts <events_per_min> <threshold> | --reset" >&2
+  exit 1
+fi
+exec python3 "$SCRIPT" "$1" "$2" --user "$CALLER"

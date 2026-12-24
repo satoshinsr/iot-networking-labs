@@ -1,0 +1,22 @@
+# Wi-Fi details and local settings
+secrets.h
+lab.env
+.env
+*.pem
+*.key
+*.crt
+
+# Firmware builds can contain the Wi-Fi password
+build/
+*.bin
+*.elf
+
+# Captures, logs and working files
+*.pcap
+*.pcapng
+*.log
+*.pkt
+*.docx
+__pycache__/
+.DS_Store
+Thumbs.db
