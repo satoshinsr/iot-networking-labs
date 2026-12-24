@@ -25,3 +25,7 @@ One thing to watch if you have older notes for the probe counter: they put the f
 ## Still to check
 
 This version hasn't been near real hardware: no ESP8266 board, no Raspberry Pi, and no upload from the Arduino IDE. DNS forwarding to an upstream server is untested. So are learner names in the portal, which need root and real SSH accounts. Nobody has worked through the Packet Tracer sheets from start to finish in this format.
+
+## Checked on Windows 11
+
+24 December 2026: all four Python scripts pass `python -m py_compile` on Python 3.14.6. Nothing else was run there.

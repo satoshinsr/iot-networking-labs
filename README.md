@@ -40,6 +40,18 @@ You need a Raspberry Pi on an isolated network, an ESP8266 NodeMCU board with an
 
 `secrets.h` is git-ignored. Don't share compiled `.bin` files either, because the Wi-Fi password is readable inside them.
 
+## Quick code check
+
+This needs no Pi and no board. From the repository root:
+
+```powershell
+python -m py_compile iot/pi/alert-tuning/tune_alerts.py iot/pi/awareness-portal/portal.py iot/pi/dns-drill/dns_responder.py iot/pi/dns-drill/drill_server.py
+```
+
+No output means all four Pi scripts parse. It doesn't run them, so it says nothing about MQTT, ports or permissions. It leaves `__pycache__` folders behind, which Git ignores.
+
+The sketches need the Arduino IDE. Five of the six include `secrets.h`, so **Verify** fails until you have copied `secrets.h.example` in that sketch's folder. `probe-sniffer-oled` never joins Wi-Fi and has no such file.
+
 ## Quick hardware verification checklist
 
 **Status: not yet run on a real board.** These boxes stay empty until it has been.

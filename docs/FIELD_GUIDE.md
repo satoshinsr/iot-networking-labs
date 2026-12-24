@@ -86,7 +86,17 @@ mosquitto_pub -h 127.0.0.1 -t lab/trust-meter/state -m OFF -r
 
 ## Running, testing and extending
 
-You can test the Pi half without a board. Start Mosquitto, subscribe as above, then run a script and watch for its message:
+Start with a syntax check, which works on any PC with Python 3:
+
+```bash
+python -m py_compile iot/pi/alert-tuning/tune_alerts.py iot/pi/awareness-portal/portal.py iot/pi/dns-drill/dns_responder.py iot/pi/dns-drill/drill_server.py
+```
+
+It prints nothing when the files are fine. It only proves that they parse.
+
+For the sketches, copy `secrets.h.example` to `secrets.h` in each folder first. It sets `WIFI_SSID`, `WIFI_PASS` and `MQTT_HOST`, and the sketch won't compile without it. The placeholder values are enough for **Verify** in the Arduino IDE. Uploading needs the real ones, and from then on the built `.bin` contains your Wi-Fi password. `probe-sniffer-oled` needs no `secrets.h`.
+
+You can test the rest of the Pi half without a board. Start Mosquitto, subscribe as above, then run a script and watch for its message:
 
 ```bash
 ALERT_LAB_LOG=/tmp/alert.log python3 iot/pi/alert-tuning/tune_alerts.py 120 100 --user lab1
@@ -117,4 +127,4 @@ Safety rules to keep when you change anything:
 - A screen shows one message at a time, so in a full class the last person to act wins.
 - Any device on the lab network can publish a false state.
 - The Packet Tracer sheets have not been worked through from start to finish in this format. There are no `.pkt` files or answer keys.
-- Windows matters only for the Arduino IDE and Packet Tracer. Neither was tried with this version.
+- On Windows, only the Python syntax check has been run. The Arduino IDE and Packet Tracer were not tried with this version.

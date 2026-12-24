@@ -20,3 +20,11 @@ build/
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# Caches, build output and local reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+*.egg-info/
+NESR_*
